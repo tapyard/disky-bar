@@ -1,0 +1,65 @@
+# The source of truth for the Xcode project. The generated DiskyBar.xcodeproj is not committed:
+# run `scripts/macos.sh gen`. The DiskyKit package (Package.swift) holds everything that is not an
+# AppKit scene; the app target holds the status items, the popover and the Settings window.
+name: DiskyBar
+
+options:
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "14.2"
+
+configs:
+  Debug: debug
+  Release: release
+
+settings:
+  base:
+    MACOSX_DEPLOYMENT_TARGET: "14.2"
+    SDKROOT: macosx
+    SWIFT_VERSION: "6.0"
+    # Ad-hoc signed, no team: an ad-hoc signature binds the Info.plist, which notifications need.
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+
+packages:
+  DiskyKit:
+    path: .
+
+targets:
+  DiskyBar:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.2"
+    productName: DiskyBar
+    sources:
+      - path: Sources/DiskyBar
+      - path: AppBundle/AppIcon.icns
+        buildPhase: resources
+    dependencies:
+      - package: DiskyKit
+        product: DiskyKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.tapyard.diskybar
+        PRODUCT_NAME: DiskyBar
+        PRODUCT_MODULE_NAME: DiskyBar
+        EXECUTABLE_NAME: DiskyBar
+        INFOPLIST_FILE: AppBundle/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: AppBundle/DiskyBar.entitlements
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        COMBINE_HIDPI_IMAGES: YES
+        # The app declares no App Intents; skips the extraction step's "no AppIntents.framework" notice.
+        LM_SKIP_METADATA_EXTRACTION: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+        SWIFT_STRICT_CONCURRENCY: complete
+        LD_RUNPATH_SEARCH_PATHS:
+          - $(inherited)
+          - "@executable_path/../Frameworks"
+      configs:
+        Debug:
+          ONLY_ACTIVE_ARCH: YES
+        Release:
+          ONLY_ACTIVE_ARCH: NO
+          ENABLE_HARDENED_RUNTIME: YES

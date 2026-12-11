@@ -1,0 +1,3 @@
+{"event":"start","schema_version":1}
+{"bytes":557003,"event":"progress","scanned":15,"schema_version":1}
+{"bytes":557003,"db":"__DB__","event":"done","scanned":15,"schema_version":1}

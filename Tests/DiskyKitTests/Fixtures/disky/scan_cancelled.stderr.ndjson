@@ -1,0 +1,4 @@
+{"event":"start","schema_version":1}
+{"bytes":2783659515,"event":"progress","scanned":15174,"schema_version":1}
+{"bytes":2783659515,"db":"__DB__","event":"done","scanned":15174,"schema_version":1}
+{"detail":"interrupted at 15174 entries (2783659515 bytes); snapshot left partial at __DB__","instance":"disky-1797019947-403012000-0","retryable":false,"schema_version":1,"status":5,"title":"scan cancelled","type":"https://disky.dev/errors/partial-scan"}

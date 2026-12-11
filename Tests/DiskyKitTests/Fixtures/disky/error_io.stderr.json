@@ -1,0 +1,1 @@
+{"detail":"IO Error: Cannot open file \"/nonexistent.db\": Read-only file system: Error code 1: Unknown error code","instance":"disky-1797019452-709530000-0","retryable":true,"schema_version":1,"status":3,"title":"i/o error","type":"https://disky.dev/errors/io"}

@@ -1,0 +1,12 @@
+tmp/
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+.build/
+*.xcodeproj/
+*.xcworkspace/
+.swiftpm/
+*.app
+*.dSYM/
