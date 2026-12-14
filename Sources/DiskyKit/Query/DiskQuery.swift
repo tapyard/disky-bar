@@ -68,6 +68,30 @@ public enum DiskQuery {
             """)
     }
 
+    /// Files and/or folders under `folder` whose name matches every term (search, S2), in `sort`
+    /// order. A plain term is a substring of the name, a term with `*` or `?` a glob on the whole
+    /// name; each is matched in its NFC and NFD forms (APFS keeps names as they were written).
+    /// Case-insensitive compares `lower(name)` with `lower(pattern)`. A folder's size is `0`.
+    /// The name test comes first: DuckDB filters in that order, and names are short (0.8 s
+    /// instead of 1.2 s on 11 M files). Rows: `SearchRow`.
+    public static func search(under folder: String, excluding: [String], physical: Bool, terms: [SearchTerm],
+                              caseSensitive: Bool, kind: SearchKind, sort: SearchSort, limit: Int) throws -> SafeSQL {
+        guard !terms.isEmpty else { throw DiskQueryError.emptySearch }
+        let matches = try terms.map { try match($0, caseSensitive: caseSensitive) }.joined(separator: " AND ")
+        let kindClause = switch kind {
+        case .files: " AND is_dir = false"
+        case .folders: " AND is_dir = true"
+        case .all: ""
+        }
+        return try statement("""
+            SELECT path, CASE WHEN is_dir THEN 0 ELSE \(size(physical)) END AS bytes, mtime, is_dir, \
+            lower(name) AS sort_name FROM files \
+            WHERE \(matches)\(kindClause) AND \(under(folder))\(exclusions(excluding)) \
+            ORDER BY \(order(sort)) \
+            LIMIT \(checked(limit))
+            """)
+    }
+
     // MARK: - building blocks
 
     private static func size(_ physical: Bool) -> String {
@@ -84,6 +108,49 @@ public enum DiskQuery {
             let mount = try normalized(mount)
             return " AND path <> \(try literal(mount)) AND path NOT LIKE \(try likePrefix(mount)) ESCAPE '\\'"
         }.joined()
+    }
+
+    private static func match(_ term: SearchTerm, caseSensitive: Bool) throws -> String {
+        try rejectControl(term.text)
+        guard !term.text.isEmpty, !term.text.unicodeScalars.contains("/") else { throw DiskQueryError.unsafeTerm(term.text) }
+        var forms: [String] = []
+        for form in [term.text.precomposedStringWithCanonicalMapping, term.text.decomposedStringWithCanonicalMapping]
+        where !forms.contains(where: { $0.unicodeScalars.elementsEqual(form.unicodeScalars) }) {
+            forms.append(form)
+        }
+        let column = caseSensitive ? "name" : "lower(name)"
+        let tests = try forms.map { form in
+            let pattern = try literal(namePattern(form, glob: term.isGlob))
+            return "\(column) LIKE \(caseSensitive ? pattern : "lower(\(pattern))") ESCAPE '\\'"
+        }
+        return "(" + tests.joined(separator: " OR ") + ")"
+    }
+
+    /// `LIKE` pattern of a name: `\`, `%`, `_` escaped; a glob's `*` and `?` become `%` and `_`,
+    /// a plain term is wrapped in `%…%`.
+    private static func namePattern(_ text: String, glob: Bool) -> String {
+        var pattern = String.UnicodeScalarView()
+        for c in text.unicodeScalars {
+            switch c {
+            case "\\", "%", "_": pattern.append("\\"); pattern.append(c)
+            case "*" where glob: pattern.append("%")
+            case "?" where glob: pattern.append("_")
+            default: pattern.append(c)
+            }
+        }
+        return glob ? String(pattern) : "%" + String(pattern) + "%"
+    }
+
+    private static func order(_ sort: SearchSort) -> String {
+        switch sort {
+        case .sizeDescending: "is_dir, bytes DESC, path"
+        case .sizeAscending: "is_dir, bytes, path"
+        case .nameAscending: "sort_name, path"
+        case .nameDescending: "sort_name DESC, path DESC"
+        case .newest: "mtime DESC NULLS LAST, path"
+        case .oldest: "mtime ASC NULLS LAST, path"
+        case .path: "path"
+        }
     }
 
     /// `/a/b` → `/a/b/`, `/` → `/`: what every path strictly under the folder starts with.
@@ -149,6 +216,9 @@ public enum DiskQueryError: Error, Equatable {
     case relativePath(String)
     case invalidLimit(Int)
     case unsafeStatement
+    /// A search term that is empty or holds `/` (names never do).
+    case unsafeTerm(String)
+    case emptySearch
 }
 
 /// A direct child of a folder (`DiskQuery.children`): `path` = folder + `/` + child name.
@@ -179,4 +249,23 @@ public struct ExtensionRow: Decodable, Sendable, Equatable {
 public struct TotalsRow: Decodable, Sendable, Equatable {
     public let bytes: FlexUInt64
     public let files: FlexUInt64
+}
+
+/// An item of `DiskQuery.search`: `bytes` is 0 for a folder; `sortName` is DuckDB's `lower(name)`,
+/// so results of several roots merge in exactly the order the statement sorted them.
+public struct SearchRow: Decodable, Sendable, Equatable {
+    public let path: String
+    public let bytes: FlexUInt64
+    public let mtime: FlexUInt64?
+    public let isDir: Bool
+    public let sortName: String
+    enum CodingKeys: String, CodingKey { case path, bytes, mtime, isDir = "is_dir", sortName = "sort_name" }
+
+    public init(path: String, bytes: UInt64, mtime: UInt64?, isDir: Bool, sortName: String) {
+        self.path = path
+        self.bytes = FlexUInt64(value: bytes)
+        self.mtime = mtime.map { FlexUInt64(value: $0) }
+        self.isDir = isDir
+        self.sortName = sortName
+    }
 }

@@ -445,6 +445,23 @@
         }
       }
     },
+    "By path": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By path"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По пути"
+          }
+        }
+      }
+    },
     "CLEANUP": {
       "extractionState": "manual",
       "localizations": {
@@ -479,6 +496,57 @@
         }
       }
     },
+    "Case-sensitive": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Case-sensitive"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Учёт регистра"
+          }
+        }
+      }
+    },
+    "Case-sensitive: off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Case-sensitive: off"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Учёт регистра: выкл."
+          }
+        }
+      }
+    },
+    "Case-sensitive: on": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Case-sensitive: on"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Учёт регистра: вкл."
+          }
+        }
+      }
+    },
     "Changed during the move — check the Trash": {
       "extractionState": "manual",
       "localizations": {
@@ -492,6 +560,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Изменилось во время перемещения — проверьте Корзину"
+          }
+        }
+      }
+    },
+    "Choose Folder…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Folder…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать папку…"
+          }
+        }
+      }
+    },
+    "Choose a folder to search in": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a folder to search in"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите папку для поиска"
           }
         }
       }
@@ -577,6 +679,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Что искать для очистки"
+          }
+        }
+      }
+    },
+    "Clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить"
           }
         }
       }
@@ -870,6 +989,23 @@
         }
       }
     },
+    "Files and folders": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files and folders"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файлы и папки"
+          }
+        }
+      }
+    },
     "Files: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1091,6 +1227,23 @@
         }
       }
     },
+    "Largest first": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largest first"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала большие"
+          }
+        }
+      }
+    },
     "Last scan": {
       "extractionState": "manual",
       "localizations": {
@@ -1276,6 +1429,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "Имя"
+          }
+        }
+      }
+    },
+    "Name A–Z": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name A–Z"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имя А–Я"
+          }
+        }
+      }
+    },
+    "Name Z–A": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name Z–A"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имя Я–А"
+          }
+        }
+      }
+    },
+    "Name or *.pdf": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name or *.pdf"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имя или *.pdf"
+          }
+        }
+      }
+    },
+    "Names never contain “/”. To search inside a folder, choose it with the folder button.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Names never contain “/”. To search inside a folder, choose it with the folder button."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В именах не бывает «/». Чтобы искать внутри папки, выберите её кнопкой с папкой."
+          }
+        }
+      }
+    },
+    "Newest first": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest first"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала новые"
           }
         }
       }
@@ -1467,6 +1705,23 @@
         }
       }
     },
+    "Nothing found.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing found."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ничего не найдено."
+          }
+        }
+      }
+    },
     "Nothing here.": {
       "extractionState": "manual",
       "localizations": {
@@ -1599,6 +1854,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Старые сканирования"
+          }
+        }
+      }
+    },
+    "Oldest first": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oldest first"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала старые"
+          }
+        }
+      }
+    },
+    "On": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вкл."
           }
         }
       }
@@ -1824,6 +2113,23 @@
         }
       }
     },
+    "SEARCH": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SEARCH"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПОИСК"
+          }
+        }
+      }
+    },
     "Scan failed: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1960,6 +2266,74 @@
         }
       }
     },
+    "Search": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск"
+          }
+        }
+      }
+    },
+    "Search Here": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Here"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Искать здесь"
+          }
+        }
+      }
+    },
+    "Search the whole disk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search the whole disk"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Искать по всему диску"
+          }
+        }
+      }
+    },
+    "Searches file and folder names in the last scan. * and ? work as in *.pdf or IMG_????.jpg; all words must match.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searches file and folder names in the last scan. * and ? work as in *.pdf or IMG_????.jpg; all words must match."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ищет по именам файлов и папок в последнем скане. * и ? работают как в *.pdf или IMG_????.jpg; должны совпасть все слова."
+          }
+        }
+      }
+    },
     "Select disk": {
       "extractionState": "manual",
       "localizations": {
@@ -2045,6 +2419,23 @@
         }
       }
     },
+    "Showing the first %@. Narrow the search.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing the first %@. Narrow the search."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показаны первые %@. Уточните запрос."
+          }
+        }
+      }
+    },
     "Showing the largest %lld candidates of %@.": {
       "extractionState": "manual",
       "localizations": {
@@ -2075,6 +2466,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Размер на диске (а не логический)"
+          }
+        }
+      }
+    },
+    "Smallest first": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smallest first"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала маленькие"
           }
         }
       }
@@ -2334,6 +2742,23 @@
         }
       }
     },
+    "This folder is not in the scanned part of the disk. Choose another one or search the whole disk.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This folder is not in the scanned part of the disk. Choose another one or search the whole disk."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эта папка не входит в сканируемую часть диска. Выберите другую или ищите по всему диску."
+          }
+        }
+      }
+    },
     "This scan is more than 24 hours old, so the list may be out of date. Scan the folder again and check the items once more.": {
       "extractionState": "manual",
       "localizations": {
@@ -2364,6 +2789,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Включите диск в настройках."
+          }
+        }
+      }
+    },
+    "Type at least 2 characters, or a pattern such as *.pdf.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type at least 2 characters, or a pattern such as *.pdf."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введите хотя бы 2 символа или маску, например *.pdf."
           }
         }
       }
@@ -2555,6 +2997,23 @@
         }
       }
     },
+    "Whole disk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whole disk"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Весь диск"
+          }
+        }
+      }
+    },
     "Wide": {
       "extractionState": "manual",
       "localizations": {
@@ -2640,6 +3099,23 @@
         }
       }
     },
+    "folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "folder"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "папка"
+          }
+        }
+      }
+    },
     "from a scan %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2670,6 +3146,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "удалено"
+          }
+        }
+      }
+    },
+    "gone since the scan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gone since the scan"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "удалён после скана"
           }
         }
       }

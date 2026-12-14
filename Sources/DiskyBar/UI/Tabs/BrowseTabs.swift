@@ -9,7 +9,10 @@ struct FoldersView: View {
         let folders = model.tabs.folders
         TabScaffold(model: model, key: 0, isLoading: folders.isLoading, error: folders.error,
                     load: { await folders.load($0) }) { context in
-            Breadcrumb(diskName: context.diskName, stack: folders.stack) { depth in Task { await folders.up(to: depth) } }
+            Breadcrumb(diskName: context.diskName, stack: folders.stack,
+                       searchHere: folders.stack.last.map { folder in { searchHere(folder) } }) { depth in
+                Task { await folders.up(to: depth) }
+            }
             if folders.rows.isEmpty && !folders.isLoading {
                 EmptyNote(text: "Nothing here.")
             } else {
@@ -19,7 +22,7 @@ struct FoldersView: View {
                             SizeRow(title: row.name, detail: detail(row), value: Format.bytes(row.bytes), share: row.share)
                         }
                         .buttonStyle(.plain)
-                        .pathActions(row.path)
+                        .pathActions(row.path, searchHere: row.isDirectory ? { searchHere(row.path) } : nil)
                     }
                     if folders.hiddenCount > 0 {
                         Text("\(String(folders.hiddenCount) + (folders.hiddenIsLowerBound ? "+" : "")) more items not shown")
@@ -29,6 +32,13 @@ struct FoldersView: View {
                 }
             }
         }
+    }
+
+    /// Search narrowed to `folder` (S4).
+    private func searchHere(_ folder: String) {
+        guard let key = model.selectedEntry?.key else { return }
+        model.tabs.search.setScope(folder, diskKey: key)
+        model.selectedTab = .search
     }
 
     private func click(_ row: FoldersModel.Row) {

@@ -1,11 +1,13 @@
 import Foundation
 import Observation
 
-/// The models behind tabs 2–6, the Review sheet and the Overview's "Scanned" line. Owned by
-/// `AppModel`, so what a tab loaded survives the popover being closed and rebuilt.
+/// The models behind the data tabs (Search, Folders, Files, Types, Growth, Cleanup), the Review
+/// sheet and the Overview's "Scanned" line. Owned by `AppModel`, so what a tab loaded survives the
+/// popover being closed and rebuilt.
 @MainActor
 @Observable
 public final class TabsModel {
+    public let search: SearchModel
     public let folders: FoldersModel
     public let files: FilesModel
     public let types: TypesModel
@@ -25,6 +27,7 @@ public final class TabsModel {
          snapshotsChanged: @escaping @MainActor () async -> Void) {
         self.queries = queries
         let cache = ChildrenCache()
+        search = SearchModel(queries: queries)
         folders = FoldersModel(queries: queries, cache: cache)
         growth = GrowthModel(queries: queries, cache: cache)
         files = FilesModel(queries: queries)

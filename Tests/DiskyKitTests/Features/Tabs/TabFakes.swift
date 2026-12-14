@@ -14,6 +14,9 @@ final class FakeQueries: SnapshotQuerying, @unchecked Sendable {
         var totals: [String: UInt64] = [:]
         var cleanup: [String: [CleanupHit]] = [:]
         var targets: [CleanupTarget] = []
+        var search: [String: [SearchRow]] = [:]
+        var searchCalls: [SearchCall] = []
+        var searchDelay: Duration?
         var childCalls: [String] = []
         var excluding: [[String]] = []
         var failure: DiskyError?
@@ -26,6 +29,9 @@ final class FakeQueries: SnapshotQuerying, @unchecked Sendable {
     func setTotal(_ snapshot: String, _ bytes: UInt64) { state.withLock { $0.totals[snapshot] = bytes } }
     func setCleanup(_ snapshot: String, _ hits: [CleanupHit]) { state.withLock { $0.cleanup[snapshot] = hits } }
     func setTargets(_ targets: [CleanupTarget]) { state.withLock { $0.targets = targets } }
+    func setSearch(_ snapshot: String, _ rows: [SearchRow]) { state.withLock { $0.search[snapshot] = rows } }
+    func setSearchDelay(_ delay: Duration?) { state.withLock { $0.searchDelay = delay } }
+    var searchCalls: [SearchCall] { state.withLock { $0.searchCalls } }
     func fail(with error: DiskyError?) { state.withLock { $0.failure = error } }
     var childCalls: [String] { state.withLock { $0.childCalls } }
     var excludings: [[String]] { state.withLock { $0.excluding } }
@@ -53,11 +59,32 @@ final class FakeQueries: SnapshotQuerying, @unchecked Sendable {
         try check()
         return TotalsRow(bytes: FlexUInt64(value: state.withLock { $0.totals[snapshot.snapName] ?? 0 }), files: FlexUInt64(value: 0))
     }
+    func search(snapshot: URL, folder: String, excluding: [String], terms: [SearchTerm], caseSensitive: Bool,
+                kind: SearchKind, sort: SearchSort, limit: Int) async throws -> [SearchRow] {
+        try check()
+        let call = SearchCall(snapshot: snapshot.snapName, folder: folder, excluding: excluding, terms: terms.map(\.text),
+                              caseSensitive: caseSensitive, kind: kind, sort: sort, limit: limit)
+        let delay = state.withLock { s in s.searchCalls.append(call); return s.searchDelay }
+        if let delay { try await Task.sleep(for: delay) }
+        // Like the statement: in `sort` order, at most `limit`.
+        return state.withLock { Array(($0.search[snapshot.snapName] ?? []).sorted(by: sort.before).prefix(limit)) }
+    }
     func cleanup(snapshot: URL, targets: [String], limit: Int) async throws -> CleanupReport {
         try check()
         return CleanupReport(records: state.withLock { Array(($0.cleanup[snapshot.snapName] ?? []).prefix(limit)) })
     }
     func cleanupTargets() async throws -> [CleanupTarget] { state.withLock { $0.targets } }
+}
+
+struct SearchCall: Equatable {
+    let snapshot: String
+    let folder: String
+    let excluding: [String]
+    let terms: [String]
+    let caseSensitive: Bool
+    let kind: SearchKind
+    let sort: SearchSort
+    let limit: Int
 }
 
 func child(_ path: String, _ bytes: UInt64, files: UInt64 = 1, dir: Bool = true) -> FolderChildRow {

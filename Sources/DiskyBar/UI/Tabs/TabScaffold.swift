@@ -131,11 +131,12 @@ enum PathActions {
 }
 
 extension View {
-    /// Context menu of a row that stands for a file or folder.
-    func pathActions(_ path: String) -> some View {
+    /// Context menu of a row that stands for a file or folder; `searchHere` adds "Search Here" (a folder).
+    func pathActions(_ path: String, searchHere: (() -> Void)? = nil) -> some View {
         contextMenu {
             Button("Reveal in Finder") { PathActions.reveal(path) }
             Button("Copy Path") { PathActions.copy(path) }
+            if let searchHere { Button("Search Here", action: searchHere) }
         }
     }
 }
@@ -171,19 +172,32 @@ struct SizeRow: View {
 struct Breadcrumb: View {
     let diskName: String
     let stack: [String]
+    /// "Search here" for the current folder (Folders → Search, S4).
+    var searchHere: (() -> Void)?
     let go: (Int) -> Void
 
     var body: some View {
         if !stack.isEmpty {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 4) {
-                    crumb(diskName, depth: 0)
-                    ForEach(Array(stack.enumerated()), id: \.offset) { index, folder in
-                        Image(systemName: "chevron.right").font(.system(size: 9)).foregroundStyle(Theme.subtitle)
-                        crumb((folder as NSString).lastPathComponent, depth: index + 1)
+            HStack(spacing: 0) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 4) {
+                        crumb(diskName, depth: 0)
+                        ForEach(Array(stack.enumerated()), id: \.offset) { index, folder in
+                            Image(systemName: "chevron.right").font(.system(size: 9)).foregroundStyle(Theme.subtitle)
+                            crumb((folder as NSString).lastPathComponent, depth: index + 1)
+                        }
                     }
+                    .padding(.leading, 14).padding(.vertical, 8)
                 }
-                .padding(.horizontal, 14).padding(.vertical, 8)
+                if let searchHere {
+                    Button(action: searchHere) {
+                        Image(systemName: "magnifyingglass").font(.system(size: 12))
+                    }
+                    .buttonStyle(.plain).foregroundStyle(Theme.secondary)
+                    .padding(.horizontal, 12)
+                    .help(Text("Search Here"))
+                    .accessibilityLabel(Text("Search Here"))
+                }
             }
             Hairline()
         }

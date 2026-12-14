@@ -4,7 +4,7 @@ A macOS menu-bar app for [disky](https://github.com/biliboss/disky), the disk an
 cleanup CLI: the disk at a glance in the status item's popover, scans, the largest folders and
 the cleanup candidates, without a terminal.
 
-**Status: 0.1.0, the first release.**
+**Status: 0.2.0: search in the last scan.**
 
 The app is a client of the `disky` CLI (its JSON output); disky itself is installed separately
 (`cargo install disky`, 0.11 or newer).
@@ -16,6 +16,10 @@ The app is a client of the `disky` CLI (its JSON output); disky itself is instal
   Free space is re-read every 10 s.
 - **A popover per disk** (click an item): the disks, the selected disk's usage, its last scan per
   folder (Scan now / progress / Cancel) and its stored scans.
+- **Search** in the last scan by name: a substring or a glob (`*.pdf`, `IMG_????.jpg`), all words
+  must match; case-sensitive on or off; the whole disk or one folder (also "Search Here" from the
+  Folders tab); files, folders or both; seven orders. A click reveals the item in Finder; an item
+  gone since the scan is marked. Nothing is deleted from search.
 - **Tabs**: the largest folders (with a drill-down), files and file types of the scanned folders; what
   grew between the last two scans; and cleanup candidates (`node_modules`, `target`, …) that move to the
   Trash only after a confirmation that lists every folder. A growth alert names what filled the disk.
@@ -27,12 +31,12 @@ The app is a client of the `disky` CLI (its JSON output); disky itself is instal
 
 ## Install
 
-Download `DiskyBar-0.1.0.zip` from the [Releases](https://github.com/tapyard/disky-bar/releases)
-page, unzip, and move `DiskyBar.app` to `/Applications`. The app is ad-hoc signed, not notarized:
+Download `DiskyBar-0.2.0.zip` from the [Releases](https://github.com/tapyard/disky-bar/releases)
+page, unzip, and move `DiskyBar.app` to `/Applications` (or `~/Applications`). The app is ad-hoc signed, not notarized:
 on the first launch macOS refuses to open it — Control-click the app, choose **Open**, then **Open**
 again (or allow it in System Settings › Privacy & Security). Install disky first
 (`cargo install disky`). The app registers itself to open at login when it runs from
-`/Applications`; Settings turns that off.
+`/Applications` or `~/Applications`; Settings turns that off.
 
 ## Build
 

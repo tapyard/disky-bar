@@ -78,6 +78,8 @@ public struct AppSettings: Codable, Sendable, Equatable {
     public var launchAtLogin = true
     /// Path chosen in Settings; nil = detect.
     public var diskyPath: String?
+    /// Case sensitivity, kind and order of the Search tab.
+    public var search = SearchPreferences()
 
     public init() {}
 
@@ -105,5 +107,6 @@ public struct AppSettings: Codable, Sendable, Equatable {
         growthAlertBytes = try c.decodeIfPresent(UInt64.self, forKey: .growthAlertBytes) ?? d.growthAlertBytes
         launchAtLogin = try c.decodeIfPresent(Bool.self, forKey: .launchAtLogin) ?? d.launchAtLogin
         diskyPath = try c.decodeIfPresent(String.self, forKey: .diskyPath)
+        search = (try? c.decodeIfPresent(SearchPreferences.self, forKey: .search)) ?? nil ?? d.search
     }
 }

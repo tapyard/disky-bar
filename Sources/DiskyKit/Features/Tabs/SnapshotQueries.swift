@@ -9,6 +9,8 @@ public protocol SnapshotQuerying: Sendable {
     func topFiles(snapshot: URL, root: String, excluding: [String], limit: Int) async throws -> [TopFileRow]
     func extensions(snapshot: URL, root: String, excluding: [String], limit: Int) async throws -> [ExtensionRow]
     func totals(snapshot: URL, root: String, excluding: [String]) async throws -> TotalsRow
+    func search(snapshot: URL, folder: String, excluding: [String], terms: [SearchTerm], caseSensitive: Bool,
+                kind: SearchKind, sort: SearchSort, limit: Int) async throws -> [SearchRow]
     /// Dry run (R5).
     func cleanup(snapshot: URL, targets: [String], limit: Int) async throws -> CleanupReport
     func cleanupTargets() async throws -> [CleanupTarget]
@@ -44,6 +46,13 @@ public struct DiskySnapshotQueries: SnapshotQuerying {
         let sql = try DiskQuery.totals(under: root, excluding: excluding, physical: physical)
         let rows = try await read(snapshot, sql, 1, TotalsRow.self)
         return rows.first ?? TotalsRow(bytes: FlexUInt64(value: 0), files: FlexUInt64(value: 0))
+    }
+
+    public func search(snapshot: URL, folder: String, excluding: [String], terms: [SearchTerm], caseSensitive: Bool,
+                       kind: SearchKind, sort: SearchSort, limit: Int) async throws -> [SearchRow] {
+        let sql = try DiskQuery.search(under: folder, excluding: excluding, physical: physical, terms: terms,
+                                       caseSensitive: caseSensitive, kind: kind, sort: sort, limit: limit)
+        return try await read(snapshot, sql, limit, SearchRow.self)
     }
 
     public func cleanup(snapshot: URL, targets: [String], limit: Int) async throws -> CleanupReport {

@@ -26,11 +26,12 @@ public protocol Notifying: AnyObject {
 
 /// The popover's tabs in the tab bar's order. Tabs 2–6 are filled in by T4.
 public enum PopoverTab: String, CaseIterable, Sendable {
-    case overview, folders, files, types, growth, cleanup
+    case overview, search, folders, files, types, growth, cleanup
 
     public var symbol: String {
         switch self {
         case .overview: "internaldrive"
+        case .search: "magnifyingglass"
         case .folders: "folder"
         case .files: "doc"
         case .types: "square.grid.2x2"

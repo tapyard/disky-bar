@@ -47,8 +47,8 @@ targets:
         INFOPLIST_FILE: AppBundle/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_ENTITLEMENTS: AppBundle/DiskyBar.entitlements
-        MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "0.2.0"
+        CURRENT_PROJECT_VERSION: "2"
         COMBINE_HIDPI_IMAGES: YES
         # The app declares no App Intents; skips the extraction step's "no AppIntents.framework" notice.
         LM_SKIP_METADATA_EXTRACTION: YES

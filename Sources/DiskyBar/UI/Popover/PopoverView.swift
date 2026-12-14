@@ -54,6 +54,7 @@ struct PopoverView: View {
         } else {
             switch model.selectedTab {
             case .overview: OverviewView(model: model)
+            case .search: SearchView(model: model)
             case .folders: FoldersView(model: model)
             case .files: FilesView(model: model)
             case .types: TypesView(model: model)
@@ -86,6 +87,7 @@ struct PopoverView: View {
     private func titleKey(_ tab: PopoverTab) -> LocalizedStringKey {
         switch tab {
         case .overview: "OVERVIEW"
+        case .search: "SEARCH"
         case .folders: "FOLDERS"
         case .files: "FILES"
         case .types: "TYPES"
@@ -152,6 +154,7 @@ private struct TabBar: View {
     private func label(_ tab: PopoverTab) -> LocalizedStringKey {
         switch tab {
         case .overview: "Overview"
+        case .search: "Search"
         case .folders: "Folders"
         case .files: "Files"
         case .types: "Types"
